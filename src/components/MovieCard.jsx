@@ -12,7 +12,7 @@ function MovieCard({ movie }) {
                 Release year: {movie.release_year}<br />
                 Plot: {movie.abstract}<br />
                 </p>
-                <Link className="btn btn-outline-primary" to={`/movies/${movie.id}`}>Vedi dettagli</Link>
+                <Link className="btn btn-outline-primary" to={`/movies/${movie.id}`}>View Details</Link>
             </div>
         </div>
     )

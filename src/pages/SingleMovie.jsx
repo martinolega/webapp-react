@@ -12,7 +12,6 @@ function SingleMovie() {
             .get(`${import.meta.env.VITE_BACKEND_URL}/api/movies/${id}`)
             .then((resp) => {
                 setMovies(resp.data)
-                //console.log(resp.data);
             })
 
             .catch((err) => {
@@ -23,19 +22,6 @@ function SingleMovie() {
     useEffect(() => {
         fetchMovie();
     }, [id]);
-
-    // useEffect(() => {
-    //     axios
-    //         .get(`${import.meta.env.VITE_BACKEND_URL}/api/movies/${id}`)
-    //         .then((resp) => {
-    //             setMovies(resp.data)
-    //             console.log(resp.data);
-    //         })
-
-    //         .catch((err) => {
-    //             console.log(err);
-    //         });
-    // }, [id])
 
     if (!movies) {
         return <p>Loading...</p>
