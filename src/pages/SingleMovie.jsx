@@ -1,25 +1,41 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
-import "./SingleMovie.css";
+import ReviewForm from "../components/ReviewForm.jsx";
 
 function SingleMovie() {
     const [movies, setMovies] = useState(null);
     const { id } = useParams();
 
-    useEffect(() => {
+    function fetchMovie() {
         axios
             .get(`${import.meta.env.VITE_BACKEND_URL}/api/movies/${id}`)
             .then((resp) => {
                 setMovies(resp.data)
-                console.log(resp.data);
-                // console.log(resp.data.movie.image);
+                //console.log(resp.data);
             })
 
             .catch((err) => {
                 console.log(err);
             });
-    }, [id])
+    }
+
+    useEffect(() => {
+        fetchMovie();
+    }, [id]);
+
+    // useEffect(() => {
+    //     axios
+    //         .get(`${import.meta.env.VITE_BACKEND_URL}/api/movies/${id}`)
+    //         .then((resp) => {
+    //             setMovies(resp.data)
+    //             console.log(resp.data);
+    //         })
+
+    //         .catch((err) => {
+    //             console.log(err);
+    //         });
+    // }, [id])
 
     if (!movies) {
         return <p>Loading...</p>
@@ -33,7 +49,7 @@ function SingleMovie() {
                     <p>Director: {movies.movie.director}<br />
                     Plot: {movies.movie.abstract}<br />
                     Genre: {movies.movie.genre}<br />
-                    Release year: {movies.movie.genre}</p>
+                    Release year: {movies.movie.release_year}</p>
                     <h2>Reviews</h2>
                     {
                     movies.reviews.length === 0 ? 
@@ -48,6 +64,10 @@ function SingleMovie() {
                         ))}
                     </div>
                     }
+
+                    <div className="container my-5 py-5">
+                    <ReviewForm movieId={id} createReview={fetchMovie}/>
+                    </div>
                 </div>
             </section>
         </>
