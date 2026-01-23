@@ -16,10 +16,12 @@ function Header() {
                     <button
                         className="navbar-toggler"
                         type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbar-nav"
                     >
                         <span className="navbar-toggler-icon"></span>
                     </button>
-                    <div className="collapse navbar-collapse">
+                    <div className="collapse navbar-collapse" id="navbar-nav">
                         <ul className="navbar-nav">
                             {headerLinks.map((link, index) => (
                                 <li className="nav-item" key={index}>
